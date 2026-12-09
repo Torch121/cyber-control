@@ -58,7 +58,7 @@ less strict rule (`MODE="0666"`, any local user may configure the mouse).
 
 ## Build
 
-    packaging/build-all.sh        # .deb and AppImage into dist/
+    bash packaging/build-all.sh        # .deb and AppImage into dist/
     python3 -m cyber_control --mock usb     # try the UI with a fake mouse, nothing touches hardware
 
 Run from source: `pip install PyQt6` then `python3 -m cyber_control`.
