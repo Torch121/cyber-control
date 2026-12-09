@@ -1,0 +1,41 @@
+name: build-and-release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach the packages to (leave empty for a build only)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PyQt6 for the tests
+        run: pip install PyQt6
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Build .deb and AppImage
+        run: bash packaging/build-all.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyber-control-packages
+          path: dist/*
+          retention-days: 7
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: |
+            dist/*.deb
+            dist/*.AppImage
