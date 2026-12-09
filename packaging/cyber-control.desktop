@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cyber Control
+GenericName=Mouse settings
+Comment=Unofficial settings app for the INPHIC Cyber mouse
+Exec=cyber-control
+Icon=cyber-control
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=mouse;dpi;inphic;cyber;polling;lighting;
+StartupWMClass=cyber-control

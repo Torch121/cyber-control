@@ -1,0 +1,4 @@
+# Cyber Control: let the logged-in user configure INPHIC mice (USB vendor 32c2)
+# without sudo. "uaccess" gives access to the user at the keyboard, MODE keeps
+# everyone else out.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="32c2", TAG+="uaccess", MODE="0660"
