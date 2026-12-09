@@ -1,0 +1,2 @@
+include LICENSE NOTICE.md README.md
+recursive-include cyber_control/data *

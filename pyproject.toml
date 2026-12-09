@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-control"
+version = "1.1.0"
+description = "Unofficial settings app for the INPHIC Cyber mouse (English and Arabic)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.4"]
+classifiers = [
+  "Operating System :: POSIX :: Linux",
+  "Environment :: X11 Applications :: Qt",
+  "Topic :: System :: Hardware :: Hardware Drivers",
+]
+
+[project.scripts]
+cyber-control = "cyber_control.app:main"
+
+[tool.setuptools]
+packages = ["cyber_control"]
+
+[tool.setuptools.package-data]
+cyber_control = ["data/*"]
